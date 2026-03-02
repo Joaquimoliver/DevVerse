@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevVerse - Portfólio</title>
+    <!-- fonte futurista minimalista via Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <!-- estilos separados em arquivo externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-in">
+    <!-- overlay de interface -->
+    <div id="overlay">
+        <div id="logo">DevVerse</div>
+        <div id="nav-links">
+            <a href="#">Sobre</a>
+            <a href="#">Projetos</a>
+            <a href="#">Contato</a>
+        </div>
+    </div>
+
+    <!-- container para a cena Three.js -->
+    <div id="scene-container"></div>
+
+    <!-- modal de projeto (escondido inicialmente) -->
+    <div id="modal">
+        <div class="close-btn" id="modal-close">&times;</div>
+        <h2 id="modal-title">Título</h2>
+        <p id="modal-desc">Descrição do projeto aqui...</p>
+        <p id="modal-tech"><strong>Tecnologias:</strong> ...</p>
+        <p><a id="modal-github" href="#" target="_blank">GitHub</a> | <a id="modal-demo" href="#" target="_blank">Demo</a></p>
+    </div>
+
+    <!-- importação do Three.js e do script principal -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.153.0/build/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+/* estilos principais do projeto
+   todo o CSS foi extraído de index.html para manter
+   a estrutura HTML limpa e facilitar manutenção */
+
+/* reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #0B0F1A;
+    font-family: 'Orbitron', sans-serif;
+    color: #FFFFFF;
+    position: relative;
+}
+
+/* container da cena 3D */
+#scene-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+}
+
+/* overlay de interface */
+#overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    pointer-events: none; /* não impede interações com a cena */
+}
+
+#logo {
+    font-size: 1.5rem;
+    color: #3B82F6;
+}
+
+#nav-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #FFFFFF;
+    font-size: 1rem;
+    transition: color .3s;
+    pointer-events: auto; /* habilita clique */
+}
+
+#nav-links a:hover {
+    color: #3B82F6;
+}
+
+/* modal de detalhes do projeto */
+#modal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(11, 15, 26, 0.95);
+    border: 2px solid #3B82F6;
+    box-shadow: 0 0 20px #3B82F6;
+    padding: 30px;
+    width: 80%;
+    max-width: 500px;
+    color: #FFFFFF;
+    z-index: 20;
+    transition: transform .4s ease;
+    pointer-events: none;
+}
+
+#modal.show {
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+
+#modal h2 {
+    margin-bottom: 15px;
+    color: #3B82F6;
+}
+
+#modal p {
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+#modal a {
+    color: #3B82F6;
+    text-decoration: none;
+}
+
+#modal .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* animação de fade-in para entrada suave */
+.fade-in {
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* responsividade simples */
+@media (max-width: 600px) {
+    #overlay {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    #nav-links {
+        margin-top: 10px;
+    }
+}
